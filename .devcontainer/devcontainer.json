@@ -1,0 +1,21 @@
+{
+    "name": "Code-Server com GitHub Copilot (Alpine)",
+    "image": "mcr.microsoft.com/devcontainers/base:alpine-3.18",
+    "features": {
+        "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    },
+    "extensions": [
+        "github.copilot",
+        "github.copilot-chat"
+    ],
+    "runArgs": [
+        "--publish=9123:9123"
+    ],
+    "appPort": ["9123"],
+    "postCreateCommand": "apk add --no-cache nodejs npm && curl -fsSL https://code-server.dev/install.sh | sh && code-server --install-extension GitHub.copilot --install-extension GitHub.copilot-chat --bind-addr 0.0.0.0:9123 --auth none",
+    "settings": {
+        "code-server.serviceUrl": "https://marketplace.visualstudio.com/_apis/public/gallery",
+        "code-server.cacheUrl": "https://vscode.blob.core.windows.net/gallery/index",
+        "code-server.itemUrl": "https://marketplace.visualstudio.com/items"
+    }
+}
